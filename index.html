@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matsato - The Ultimate Chef Knife</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Applying the Inter font to the body */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        /* Simple animation for elements on scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Styling for generated content */
+        #recipeResult h3, #careTipsResult h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        #recipeResult ul, #careTipsResult ul {
+            list-style-type: disc;
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        #recipeResult p, #careTipsResult p {
+            margin-bottom: 1rem;
+        }
+        /* Loader animation */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #4f46e5;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+    <!-- Header & Hero Section -->
+    <header class="relative text-center text-white overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://placehold.co/1920x1080/1a202c/ffffff?text=Matsato+Knife" 
+                 onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1a202c/ffffff?text=Premium+Chef+Knife';"
+                 alt="Matsato Chef Knife on a dark background" 
+                 class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/70 to-transparent"></div>
+        </div>
+        <div class="relative max-w-4xl mx-auto px-4 py-24 sm:py-32 lg:py-48">
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-white reveal">
+                The Last Knife You'll Ever Need
+            </h1>
+            <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-gray-300 reveal" style="transition-delay: 100ms;">
+                Experience the perfect blend of traditional Japanese craftsmanship and modern technology. Effortless precision is now in your hands.
+            </p>
+            <div class="mt-10 reveal" style="transition-delay: 200ms;">
+                <a href="#testimonials" class="bg-white text-gray-900 font-bold py-3 px-8 rounded-lg hover:bg-gray-200 transition duration-300">
+                    See What Others Are Saying
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Features Section -->
+        <section class="py-20 sm:py-24">
+            <div class="text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl reveal">Why Choose Matsato?</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-lg text-gray-400 reveal">
+                    Dull, clumsy knives belong in the past. Discover the difference true quality makes.
+                </p>
+            </div>
+            <div class="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+                <!-- Feature Cards -->
+                <div class="text-center p-6 bg-gray-800 rounded-xl reveal">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg></div>
+                    <h3 class="mt-5 text-lg font-medium">Razor-Sharp Edge</h3>
+                    <p class="mt-2 text-base text-gray-400">High-carbon stainless steel blade, hand-sharpened for scalpel-like precision.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-800 rounded-xl reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" /></svg></div>
+                    <h3 class="mt-5 text-lg font-medium">Perfect Balance</h3>
+                    <p class="mt-2 text-base text-gray-400">Engineered for perfect balance and weight distribution, giving you superior control.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-800 rounded-xl reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg></div>
+                    <h3 class="mt-5 text-lg font-medium">Ergonomic Handle</h3>
+                    <p class="mt-2 text-base text-gray-400">The premium Pakkawood handle offers a secure, non-slip grip even in wet conditions.</p>
+                </div>
+                <div class="text-center p-6 bg-gray-800 rounded-xl reveal" style="transition-delay: 300ms;">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white mx-auto"><svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg></div>
+                    <h3 class="mt-5 text-lg font-medium">Stunning Design</h3>
+                    <p class="mt-2 text-base text-gray-400">A beautiful, Damascus-inspired pattern makes this a showpiece in any kitchen.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ✨ AI Recipe Helper Section -->
+        <section id="ai-recipe" class="py-20 sm:py-24 bg-gray-800/50 rounded-2xl">
+            <div class="max-w-3xl mx-auto text-center px-4">
+                <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl reveal">✨ AI Recipe Helper</h2>
+                <p class="mt-4 text-lg text-gray-400 reveal">
+                    Got some ingredients but no ideas? Let our AI chef inspire you.
+                </p>
+                <div class="mt-8 max-w-xl mx-auto reveal">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input type="text" id="ingredientsInput" class="w-full px-5 py-3 text-base text-gray-900 placeholder-gray-500 border border-transparent rounded-md focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-indigo-600" placeholder="e.g., chicken, broccoli, garlic">
+                        <button id="generateRecipeBtn" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Generate Recipe
+                        </button>
+                    </div>
+                </div>
+                <div id="recipeResultContainer" class="mt-8 text-left bg-gray-900 p-6 rounded-lg min-h-[100px] reveal">
+                    <!-- AI generated recipe will appear here -->
+                    <div id="recipeLoader" class="hidden loader"></div>
+                    <div id="recipeResult" class="prose prose-invert max-w-none"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-20 sm:py-24">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl reveal">Loved by Home Cooks & Pro Chefs</h2>
+                <div class="mt-6 flex items-center justify-center space-x-1 reveal">
+                    <!-- Star Ratings -->
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                    <svg class="w-6 h-6 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                </div>
+                <p class="mt-2 text-sm text-gray-400 reveal">4.9/5 stars from 15,000+ happy customers</p>
+            </div>
+            <div class="mt-12 grid gap-8 lg:grid-cols-3">
+                <!-- Testimonial Cards -->
+                <blockquote class="bg-gray-900 p-8 rounded-xl shadow-lg reveal"><div class="flex items-center"><img class="h-12 w-12 rounded-full object-cover" src="https://placehold.co/100x100/e2e8f0/334155?text=JD" alt="Profile picture of Johnathan D."><div class="ml-4"><div class="text-base font-medium">Johnathan D.</div><div class="text-sm text-gray-400">Executive Chef, NYC</div></div></div><p class="mt-4 text-lg text-gray-300">"The Matsato has replaced every other knife in my professional kitchen. The balance and sharpness are unparalleled. It makes my 12-hour shifts feel easier. A true workhorse."</p></blockquote>
+                <blockquote class="bg-gray-900 p-8 rounded-xl shadow-lg reveal" style="transition-delay: 150ms;"><div class="flex items-center"><img class="h-12 w-12 rounded-full object-cover" src="https://placehold.co/100x100/e2e8f0/334155?text=MS" alt="Profile picture of Maria S."><div class="ml-4"><div class="text-base font-medium">Maria S.</div><div class="text-sm text-gray-400">Home Cook, California</div></div></div><p class="mt-4 text-lg text-gray-300">"I never knew what a difference a good knife could make! Prepping dinner is actually enjoyable now. Slicing tomatoes is a dream, not a mushy mess. I feel like a pro in my own kitchen."</p></blockquote>
+                <blockquote class="bg-gray-900 p-8 rounded-xl shadow-lg reveal" style="transition-delay: 300ms;"><div class="flex items-center"><img class="h-12 w-12 rounded-full object-cover" src="https://placehold.co/100x100/e2e8f0/334155?text=KB" alt="Profile picture of Kevin B."><div class="ml-4"><div class="text-base font-medium">Kevin B.</div><div class="text-sm text-gray-400">Cooking Enthusiast, Texas</div></div></div><p class="mt-4 text-lg text-gray-300">"The craftsmanship is stunning. It's not just a tool, it's a work of art that performs flawlessly. It arrived beautifully packaged and sharper than any knife I've ever owned. Worth every penny."</p></blockquote>
+            </div>
+        </section>
+
+        <!-- Final CTA Section -->
+        <section class="py-20 sm:py-24">
+            <div class="max-w-3xl mx-auto text-center bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl p-8 sm:p-12 lg:p-16 reveal">
+                <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Ready to Transform Your Cooking?</h2>
+                <p class="mt-4 text-lg text-indigo-100">
+                    Join thousands of satisfied customers and get the Matsato knife that will redefine your kitchen experience. Click the button below to check availability and claim a special offer.
+                </p>
+                <div class="mt-8">
+                    <!-- THIS IS THE LINK TO YOUR OFFER PAGE -->
+                    <a href="https://f40303.hytiuhoujsx.cc/?rid=-7EBNQCgQAAHClQgYABgEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx&subacc=lander1&utm_source=https://f40303.hytiuhoujsx.cc/?target=-7EBNQCgQAAAdzYgQDXZUABQEBEREKEQkKEQ1CEQ0SAAF_YWRjb21ibwEx" 
+                       target="_blank"
+                       class="inline-block w-full sm:w-auto bg-white text-indigo-600 font-bold text-lg py-4 px-10 rounded-lg shadow-2xl transform hover:scale-105 transition-transform duration-300">
+                        Check Availability & Claim My Discount
+                    </a>
+                </div>
+                <p class="mt-4 text-sm text-indigo-200">
+                    Hurry, this special offer is for a limited time only!
+                </p>
+            </div>
+        </section>
+
+        <!-- ✨ AI Knife Care Section -->
+        <section id="ai-care" class="py-20 sm:py-24">
+            <div class="max-w-3xl mx-auto text-center px-4">
+                 <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl reveal">✨ Smart Knife Care Assistant</h2>
+                <p class="mt-4 text-lg text-gray-400 reveal">
+                    Learn how to keep your Matsato knife in pristine, razor-sharp condition for a lifetime.
+                </p>
+                <div class="mt-8 reveal">
+                    <button id="getCareTipsBtn" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-indigo-500 bg-gray-800 hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Get Pro Care Tips
+                    </button>
+                </div>
+                <div id="careTipsResultContainer" class="mt-8 text-left bg-gray-800/50 p-6 rounded-lg min-h-[100px] reveal hidden">
+                    <div id="careLoader" class="hidden loader"></div>
+                    <div id="careTipsResult" class="prose prose-invert max-w-none"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            <p>&copy; 2025 Matsato. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Gemini API Integration ---
+        const API_KEY = ""; // Leave this empty, it will be handled by the environment.
+        const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${API_KEY}`;
+
+        // Helper function to call the Gemini API
+        async function callGemini(prompt) {
+            const payload = {
+                contents: [{
+                    role: "user",
+                    parts: [{ text: prompt }]
+                }]
+            };
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                
+                if (result.candidates && result.candidates.length > 0 && result.candidates[0].content && result.candidates[0].content.parts && result.candidates[0].content.parts.length > 0) {
+                    // Simple text sanitization
+                    let text = result.candidates[0].content.parts[0].text;
+                    text = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                    // Basic markdown to HTML conversion
+                    text = text.replace(/\*\*(.*?)\*\*/g, '<h3>$1</h3>'); // Bold for titles
+                    text = text.replace(/\*(.*?)\*/g, '<li>$1</li>');     // Asterisks for list items
+                    return text;
+                } else {
+                    return "Sorry, I couldn't generate a response. Please try again.";
+                }
+            } catch (error) {
+                console.error("Error calling Gemini API:", error);
+                return "An error occurred while fetching the data. Please check the console for details.";
+            }
+        }
+
+        // --- AI Recipe Helper ---
+        const generateRecipeBtn = document.getElementById('generateRecipeBtn');
+        const ingredientsInput = document.getElementById('ingredientsInput');
+        const recipeResultDiv = document.getElementById('recipeResult');
+        const recipeLoader = document.getElementById('recipeLoader');
+
+        generateRecipeBtn.addEventListener('click', async () => {
+            const ingredients = ingredientsInput.value.trim();
+            if (!ingredients) {
+                recipeResultDiv.innerHTML = "<p>Please enter some ingredients first.</p>";
+                return;
+            }
+
+            recipeResultDiv.innerHTML = '';
+            recipeLoader.classList.remove('hidden');
+            
+            const prompt = `You are a world-class chef. Create a simple but delicious recipe using the following ingredients: ${ingredients}. The recipe should be suitable for a home cook. Emphasize the cutting, chopping, or slicing steps where a high-quality chef knife like the Matsato would be beneficial. Structure your response with a title, a short list of ingredients, and the instructions. Use markdown for formatting: **Title**, * for each ingredient/step.`;
+
+            const recipeHtml = await callGemini(prompt);
+            
+            recipeLoader.classList.add('hidden');
+            recipeResultDiv.innerHTML = recipeHtml;
+        });
+        
+        // --- AI Knife Care Assistant ---
+        const getCareTipsBtn = document.getElementById('getCareTipsBtn');
+        const careTipsResultContainer = document.getElementById('careTipsResultContainer');
+        const careTipsResultDiv = document.getElementById('careTipsResult');
+        const careLoader = document.getElementById('careLoader');
+
+        getCareTipsBtn.addEventListener('click', async () => {
+            careTipsResultContainer.classList.remove('hidden');
+            careTipsResultDiv.innerHTML = '';
+            careLoader.classList.remove('hidden');
+
+            const prompt = "You are an expert on high-end kitchen knives. Provide 5 essential care tips for maintaining a premium high-carbon Japanese chef's knife like the Matsato. Explain why each tip is important. Structure your response with a title for each tip and a short explanation. Use markdown for formatting: **Tip Title**, followed by the explanation.";
+
+            const careTipsHtml = await callGemini(prompt);
+
+            careLoader.classList.add('hidden');
+            careTipsResultDiv.innerHTML = careTipsHtml;
+        });
+
+
+        // --- Simple scroll animation script ---
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        reveals.forEach(reveal => {
+            observer.observe(reveal);
+        });
+    </script>
+
+</body>
+</html>
